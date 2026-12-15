@@ -1,0 +1,5397 @@
+{
+    "Feature/ArbitraryPropertiesTest.php": [
+        {
+            "method": "testHandlesArbitraryPropertyConflictsCorrectly",
+            "provider": "arbitraryPropertyConflictsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[paint-order:markers] [paint-order:normal]",
+                        "[paint-order:normal]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[paint-order:markers] [--my-var:2rem] [paint-order:normal] [--my-var:4px]",
+                        "[paint-order:normal] [--my-var:4px]"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testHandlesArbitraryPropertyConflictsModifiersCorrectly",
+            "provider": "arbitraryPropertyConflictsModifiersProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[paint-order:markers] hover:[paint-order:normal]",
+                        "[paint-order:markers] hover:[paint-order:normal]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:[paint-order:markers] hover:[paint-order:normal]",
+                        "hover:[paint-order:normal]"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "hover:focus:[paint-order:markers] focus:hover:[paint-order:normal]",
+                        "focus:hover:[paint-order:normal]"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[paint-order:markers] [paint-order:normal] [--my-var:2rem] lg:[--my-var:4px]",
+                        "[paint-order:normal] [--my-var:2rem] lg:[--my-var:4px]"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "bg-[#B91C1C] bg-radial-[at_50%_75%] bg-radial-[at_25%_25%]",
+                        "bg-[#B91C1C] bg-radial-[at_25%_25%]"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testHandlesComplexArbitraryPropertyConflictsCorrectly",
+            "provider": "complexArbitraryPropertyConflictsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[-unknown-prop:::123:::] [-unknown-prop:url(https://hi.com)]",
+                        "[-unknown-prop:url(https://hi.com)]"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testHandlesImportantModifierCorrectly",
+            "provider": "importantModifierProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "![some:prop] [some:other]",
+                        "![some:prop] [some:other]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "![some:prop] [some:other] [some:one] ![some:another]",
+                        "[some:one] ![some:another]"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ArbitraryValuesTest.php": [
+        {
+            "method": "testItHandlesSimpleConflictsWithArbitraryValuesCorrectly",
+            "provider": "simpleConflictsWithArbitraryValuesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "m-[2px] m-[10px]",
+                        "m-[10px]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "m-[2px] m-[11svmin] m-[12in] m-[13lvi] m-[14vb] m-[15vmax] m-[16mm] m-[17%] m-[18em] m-[19px] m-[10dvh]",
+                        "m-[10dvh]"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "h-[10px] h-[11cqw] h-[12cqh] h-[13cqi] h-[14cqb] h-[15cqmin] h-[16cqmax]",
+                        "h-[16cqmax]"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "z-20 z-[99]",
+                        "z-[99]"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "my-[2px] m-[10rem]",
+                        "m-[10rem]"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "cursor-pointer cursor-[grab]",
+                        "cursor-[grab]"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "m-[2px] m-[calc(100%-var(--arbitrary))]",
+                        "m-[calc(100%-var(--arbitrary))]"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "m-[2px] m-[length:var(--mystery-var)]",
+                        "m-[length:var(--mystery-var)]"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "opacity-10 opacity-[0.025]",
+                        "opacity-[0.025]"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "scale-75 scale-[1.7]",
+                        "scale-[1.7]"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "brightness-90 brightness-[1.75]",
+                        "brightness-[1.75]"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "min-h-[0.5px] min-h-[0]",
+                        "min-h-[0]"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "text-[0.5px] text-[color:0]",
+                        "text-[0.5px] text-[color:0]"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "text-[0.5px] text-(--my-0)",
+                        "text-[0.5px] text-(--my-0)"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryLengthConflictsWithLabelsAndModifiersCorrectly",
+            "provider": "arbitraryLengthConflictsWithLabelsAndModifiersProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "hover:m-[2px] hover:m-[length:var(--c)]",
+                        "hover:m-[length:var(--c)]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:focus:m-[2px] focus:hover:m-[length:var(--c)]",
+                        "focus:hover:m-[length:var(--c)]"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))]",
+                        "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))]"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-b",
+                        "border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-b"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-some-coloooor",
+                        "border-b border-some-coloooor"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesComplexArbitraryValueConflictsCorrectly",
+            "provider": "complexArbitraryValueConflictsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "hover:m-[2px] hover:m-[length:var(--c)]",
+                        "hover:m-[length:var(--c)]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:focus:m-[2px] focus:hover:m-[length:var(--c)]",
+                        "focus:hover:m-[length:var(--c)]"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))]",
+                        "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))]"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-b",
+                        "border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-b"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "border-b border-[color:rgb(var(--color-gray-500-rgb)/50%))] border-some-coloooor",
+                        "border-b border-some-coloooor"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesAmbiguousArbitraryValuesCorrectly",
+            "provider": "ambiguousArbitraryValuesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "mt-2 mt-[calc(theme(fontSize.4xl)/1.125)]",
+                        "mt-[calc(theme(fontSize.4xl)/1.125)]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "p-2 p-[calc(theme(fontSize.4xl)/1.125)_10px]",
+                        "p-[calc(theme(fontSize.4xl)/1.125)_10px]"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "mt-2 mt-[length:theme(someScale.someValue)]",
+                        "mt-[length:theme(someScale.someValue)]"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "mt-2 mt-[theme(someScale.someValue)]",
+                        "mt-[theme(someScale.someValue)]"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "text-2xl text-[length:theme(someScale.someValue)]",
+                        "text-[length:theme(someScale.someValue)]"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "text-2xl text-[calc(theme(fontSize.4xl)/1.125)]",
+                        "text-[calc(theme(fontSize.4xl)/1.125)]"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "bg-cover bg-[percentage:30%] bg-[length:200px_100px]",
+                        "bg-[percentage:30%] bg-[length:200px_100px]"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "bg-none bg-[url(.)] bg-[image:.] bg-[url:.] bg-[linear-gradient(.)] bg-linear-to-r",
+                        "bg-linear-to-r"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "border-[color-mix(in_oklab,var(--background),var(--calendar-color)_30%)] border",
+                        "border-[color-mix(in_oklab,var(--background),var(--calendar-color)_30%)] border"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "font-[400] font-[600]",
+                        "font-[600]"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "font-[var(--a)] font-[var(--b)]",
+                        "font-[var(--b)]"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "font-[weight:var(--a)] font-[var(--b)]",
+                        "font-[var(--b)]"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "font-[400] font-[weight:var(--b)]",
+                        "font-[weight:var(--b)]"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "font-[weight:var(--a)] font-[weight:var(--b)]",
+                        "font-[weight:var(--b)]"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "font-[family-name:var(--a)] font-[var(--b)]",
+                        "font-[family-name:var(--a)] font-[var(--b)]"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryCustomPropertiesProviderCorrectly",
+            "provider": "arbitraryCustomPropertiesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "bg-red bg-(--other-red) bg-bottom bg-(position:-my-pos)",
+                        "bg-(--other-red) bg-(position:-my-pos)"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "shadow-xs shadow-(shadow:--something) shadow-red shadow-(--some-other-shadow) shadow-(color:--some-color)",
+                        "shadow-(--some-other-shadow) shadow-(color:--some-color)"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "font-(--a) font-(--b)",
+                        "font-(--b)"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "font-(weight:--a) font-(--b)",
+                        "font-(--b)"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "font-(family-name:--a) font-(--b)",
+                        "font-(family-name:--a) font-(--b)"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesAmbiguousNonConflictingArbitraryValuesCorrectly",
+            "provider": "ambiguousNonConflictingArbitraryValuesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "border-[2px] border-[0.85px] border-[#ff0000] border-[#0000ff]",
+                        "border-[0.85px] border-[#0000ff]"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ArbitraryVariantsTest.php": [
+        {
+            "method": "testItHandlesArbitraryVariantsCorrectly",
+            "provider": "arbitraryVariantsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[p]:underline [p]:line-through",
+                        "[p]:line-through"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[&>*]:underline [&>*]:line-through",
+                        "[&>*]:line-through"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[&>*]:underline [&>*]:line-through [&_div]:line-through",
+                        "[&>*]:line-through [&_div]:line-through"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "supports-[display:grid]:flex supports-[display:grid]:grid",
+                        "supports-[display:grid]:grid"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryVariantsWithModifiersCorrectly",
+            "provider": "arbitraryVariantsWithModifiersProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "dark:lg:hover:[&>*]:underline dark:lg:hover:[&>*]:line-through",
+                        "dark:lg:hover:[&>*]:line-through"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "dark:lg:hover:[&>*]:underline dark:hover:lg:[&>*]:line-through",
+                        "dark:hover:lg:[&>*]:line-through"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "hover:[&>*]:underline [&>*]:hover:line-through",
+                        "hover:[&>*]:underline [&>*]:hover:line-through"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "hover:dark:[&>*]:underline dark:hover:[&>*]:underline dark:[&>*]:hover:line-through",
+                        "dark:hover:[&>*]:underline dark:[&>*]:hover:line-through"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryVariantsWithComplexSyntaxCorrectly",
+            "provider": "arbitraryVariantsWithComplexSyntaxProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[@media_screen{@media(hover:hover)}]:underline [@media_screen{@media(hover:hover)}]:line-through",
+                        "[@media_screen{@media(hover:hover)}]:line-through"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:[@media_screen{@media(hover:hover)}]:underline hover:[@media_screen{@media(hover:hover)}]:line-through",
+                        "hover:[@media_screen{@media(hover:hover)}]:line-through"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryVariantsWithAttributeSelectorCorrectly",
+            "provider": "arbitraryVariantsWithAttributeSelectorProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[&[data-open]]:underline [&[data-open]]:line-through",
+                        "[&[data-open]]:line-through"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryVariantsWithMultipleAttributeSelectorCorrectly",
+            "provider": "arbitraryVariantsWithMultipleAttributeSelectorProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[&[data-foo][data-bar]:not([data-baz])]:underline [&[data-foo][data-bar]:not([data-baz])]:line-through",
+                        "[&[data-foo][data-bar]:not([data-baz])]:line-through"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesMultipleArbitraryVariantsCorrectly",
+            "provider": "multipleArbitraryVariantsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[&>*]:[&_div]:underline [&>*]:[&_div]:line-through",
+                        "[&>*]:[&_div]:line-through"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[&>*]:[&_div]:underline [&_div]:[&>*]:line-through",
+                        "[&>*]:[&_div]:underline [&_div]:[&>*]:line-through"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "hover:dark:[&>*]:focus:disabled:[&_div]:underline dark:hover:[&>*]:disabled:focus:[&_div]:line-through",
+                        "dark:hover:[&>*]:disabled:focus:[&_div]:line-through"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "hover:dark:[&>*]:focus:[&_div]:disabled:underline dark:hover:[&>*]:disabled:focus:[&_div]:line-through",
+                        "hover:dark:[&>*]:focus:[&_div]:disabled:underline dark:hover:[&>*]:disabled:focus:[&_div]:line-through"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesArbitraryVariantsWithArbitraryPropertiesCorrectly",
+            "provider": "arbitraryVariantsWithArbitraryPropertiesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[&>*]:[color:red] [&>*]:[color:blue]",
+                        "[&>*]:[color:blue]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[&[data-foo][data-bar]:not([data-baz])]:nod:noa:[color:red] [&[data-foo][data-bar]:not([data-baz])]:noa:nod:[color:blue]",
+                        "[&[data-foo][data-bar]:not([data-baz])]:noa:nod:[color:blue]"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ClassGroupConflictsTest.php": [
+        {
+            "method": "testItMergesClassesFromSameGroupCorrectly",
+            "provider": "classesFromSameGroupProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "overflow-x-auto overflow-x-hidden",
+                        "overflow-x-hidden"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "w-full w-fit",
+                        "w-fit"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "overflow-x-auto overflow-x-hidden overflow-x-scroll",
+                        "overflow-x-scroll"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "overflow-x-auto hover:overflow-x-hidden overflow-x-scroll",
+                        "hover:overflow-x-hidden overflow-x-scroll"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "overflow-x-auto hover:overflow-x-hidden hover:overflow-x-auto overflow-x-scroll",
+                        "hover:overflow-x-auto overflow-x-scroll"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "col-span-1 col-span-full",
+                        "col-span-full"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "columns-12 columns-auto",
+                        "columns-auto"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "columns-auto columns-2xl",
+                        "columns-2xl"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "gap-2 gap-px basis-px basis-3",
+                        "gap-px basis-3"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItMergesNoneValuesInSizingGroupsCorrectly",
+            "provider": "noneValuesInSizingGroupsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "max-w-lg max-w-none",
+                        "max-w-none"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "max-w-none max-w-lg",
+                        "max-w-lg"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "max-h-96 max-h-none",
+                        "max-h-none"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "max-h-none max-h-96",
+                        "max-h-96"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "max-h-[300px] max-h-none",
+                        "max-h-none"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "max-h-none max-h-screen",
+                        "max-h-screen"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItMergesClassesFromFontVariantNumericSectionCorrectly",
+            "provider": "classesFromFontVariantNumericSection",
+            "rows": [
+                [
+                    0,
+                    [
+                        "lining-nums tabular-nums diagonal-fractions",
+                        "lining-nums tabular-nums diagonal-fractions"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "normal-nums tabular-nums diagonal-fractions",
+                        "tabular-nums diagonal-fractions"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "tabular-nums diagonal-fractions normal-nums",
+                        "normal-nums"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "tabular-nums proportional-nums",
+                        "proportional-nums"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ColorsTest.php": [
+        {
+            "method": "testItHandlesColorConflictsCorrectly",
+            "provider": "colorConflictsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "bg-grey-5 bg-hotpink",
+                        "bg-hotpink"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:bg-grey-5 hover:bg-hotpink",
+                        "hover:bg-hotpink"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "stroke-[hsl(350_80%_0%)] stroke-[10px]",
+                        "stroke-[hsl(350_80%_0%)] stroke-[10px]"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesColorFunctionsWithPercentagesCorrectly",
+            "provider": "colorFunctionsWithPercentagesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "text-sm text-[color(display-p3_1_0_0/50%)]",
+                        "text-sm text-[color(display-p3_1_0_0/50%)]"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "text-[color(display-p3_1_0_0/50%)] text-sm",
+                        "text-[color(display-p3_1_0_0/50%)] text-sm"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "text-red-500 text-[color(display-p3_1_0_0/50%)]",
+                        "text-[color(display-p3_1_0_0/50%)]"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "text-[color(display-p3_1_0_0/50%)] text-red-500",
+                        "text-red-500"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "border-2 border-[color(display-p3_1_0_0/50%)]",
+                        "border-2 border-[color(display-p3_1_0_0/50%)]"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "border-[color(display-p3_1_0_0/50%)] border-2",
+                        "border-[color(display-p3_1_0_0/50%)] border-2"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "stroke-2 stroke-[color(display-p3_1_0_0/50%)]",
+                        "stroke-2 stroke-[color(display-p3_1_0_0/50%)]"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "stroke-[color(display-p3_1_0_0/50%)] stroke-2",
+                        "stroke-[color(display-p3_1_0_0/50%)] stroke-2"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "text-sm text-[light-dark(white,rgb(0_0_0/50%))]",
+                        "text-sm text-[light-dark(white,rgb(0_0_0/50%))]"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "text-[light-dark(white,rgb(0_0_0/50%))] text-sm",
+                        "text-[light-dark(white,rgb(0_0_0/50%))] text-sm"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "text-red-500 text-[light-dark(white,rgb(0_0_0/50%))]",
+                        "text-[light-dark(white,rgb(0_0_0/50%))]"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "text-[light-dark(white,rgb(0_0_0/50%))] text-red-500",
+                        "text-red-500"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "border-2 border-[light-dark(white,rgb(0_0_0/50%))]",
+                        "border-2 border-[light-dark(white,rgb(0_0_0/50%))]"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "border-[light-dark(white,rgb(0_0_0/50%))] border-2",
+                        "border-[light-dark(white,rgb(0_0_0/50%))] border-2"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "stroke-2 stroke-[light-dark(white,rgb(0_0_0/50%))]",
+                        "stroke-2 stroke-[light-dark(white,rgb(0_0_0/50%))]"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "stroke-[light-dark(white,rgb(0_0_0/50%))] stroke-2",
+                        "stroke-[light-dark(white,rgb(0_0_0/50%))] stroke-2"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ConflictsAcrossClassGroupsTest.php": [
+        {
+            "method": "testItHandlesConflictsAcrossClassGroupsCorrectly",
+            "provider": "conflictsAcrossClassGroupsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "inset-1 inset-x-1",
+                        "inset-1 inset-x-1"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "inset-x-1 inset-1",
+                        "inset-1"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "inset-x-1 left-1 inset-1",
+                        "inset-1"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "inset-x-1 inset-1 left-1",
+                        "inset-1 left-1"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "inset-x-1 right-1 inset-1",
+                        "inset-1"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "inset-x-1 right-1 inset-x-1",
+                        "inset-x-1"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "inset-x-1 right-1 inset-y-1",
+                        "inset-x-1 right-1 inset-y-1"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "right-1 inset-x-1 inset-y-1",
+                        "inset-x-1 inset-y-1"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "inset-x-1 hover:left-1 inset-1",
+                        "hover:left-1 inset-1"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "pl-4 px-6",
+                        "px-6"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testAxisShorthandsOverrideLogicalSidesCorrectly",
+            "provider": "axisShorthandsOverrideLogicalSidesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "ps-2 px-4",
+                        "px-4"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "pe-2 px-4",
+                        "px-4"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "px-4 ps-2",
+                        "px-4 ps-2"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "pbs-2 py-4",
+                        "py-4"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "ms-2 mx-4",
+                        "mx-4"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "mbe-2 my-4",
+                        "my-4"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "start-2 inset-x-4",
+                        "inset-x-4"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "end-2 inset-x-4",
+                        "inset-x-4"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "inset-bs-2 inset-y-4",
+                        "inset-y-4"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "border-s-2 border-x-4",
+                        "border-x-4"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "border-be-2 border-y-4",
+                        "border-y-4"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "border-s-red-500 border-x-blue-500",
+                        "border-x-blue-500"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "border-bs-red-500 border-y-blue-500",
+                        "border-y-blue-500"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "scroll-ms-2 scroll-mx-4",
+                        "scroll-mx-4"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "scroll-mbs-2 scroll-my-4",
+                        "scroll-my-4"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "scroll-ps-2 scroll-px-4",
+                        "scroll-px-4"
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "scroll-pbe-2 scroll-py-4",
+                        "scroll-py-4"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testRingAndShadowClassesDoNotCreateConflictCorrectly",
+            "provider": "ringAndShadowClassesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "ring shadow",
+                        "ring shadow"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "ring-2 shadow-md",
+                        "ring-2 shadow-md"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "shadow ring",
+                        "shadow ring"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "shadow-md ring-2",
+                        "shadow-md ring-2"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testTouchClassesDoCreateConflictsCorrectly",
+            "provider": "touchClassesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "touch-pan-x touch-pan-right",
+                        "touch-pan-right"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "touch-none touch-pan-x",
+                        "touch-pan-x"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "touch-pan-x touch-none",
+                        "touch-none"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "touch-pan-x touch-pan-y touch-pinch-zoom",
+                        "touch-pan-x touch-pan-y touch-pinch-zoom"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "touch-manipulation touch-pan-x touch-pan-y touch-pinch-zoom",
+                        "touch-pan-x touch-pan-y touch-pinch-zoom"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "touch-pan-x touch-pan-y touch-pinch-zoom touch-auto",
+                        "touch-auto"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testLineClampClassesDoCreateConflictsCorrectly",
+            "provider": "lineClampClassesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "overflow-auto inline line-clamp-1",
+                        "line-clamp-1"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "line-clamp-1 overflow-auto inline",
+                        "line-clamp-1 overflow-auto inline"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/CorpusParityTest.php": [
+        {
+            "method": "testItMatchesTailwindMergeOnRealClassLists",
+            "provider": "corpusProvider",
+            "rows": [
+                [
+                    "calcom",
+                    [
+                        "/work/upstream/tales-from-a-dev/tailwind-merge-php/tests/Feature/../Fixtures/tailwind-merge/corpus/calcom.json"
+                    ]
+                ],
+                [
+                    "dub",
+                    [
+                        "/work/upstream/tales-from-a-dev/tailwind-merge-php/tests/Feature/../Fixtures/tailwind-merge/corpus/dub.json"
+                    ]
+                ],
+                [
+                    "shadcn-ui",
+                    [
+                        "/work/upstream/tales-from-a-dev/tailwind-merge-php/tests/Feature/../Fixtures/tailwind-merge/corpus/shadcn-ui.json"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/GrammarAdditionsTest.php": [
+        {
+            "method": "testItHandlesGrammarAdditionsCorrectly",
+            "provider": "grammarAdditionsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "contain-layout contain-paint",
+                        "contain-layout contain-paint"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "contain-layout contain-paint contain-style contain-size",
+                        "contain-layout contain-paint contain-style contain-size"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "contain-size contain-inline-size",
+                        "contain-inline-size"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "contain-layout contain-paint contain-none",
+                        "contain-none"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "contain-strict contain-content",
+                        "contain-content"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "contain-none contain-paint",
+                        "contain-paint"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "contain-[size_layout] contain-none",
+                        "contain-none"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "contain-(--my-contain) contain-strict",
+                        "contain-strict"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "hover:contain-none contain-paint",
+                        "hover:contain-none contain-paint"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "object-contain contain-none bg-contain overscroll-contain",
+                        "object-contain contain-none bg-contain overscroll-contain"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "bg-gradient-to-r bg-gradient-to-l",
+                        "bg-gradient-to-l"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "bg-gradient-to-r bg-linear-to-l",
+                        "bg-linear-to-l"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "bg-none bg-gradient-to-tr",
+                        "bg-gradient-to-tr"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "bg-gradient-to-r bg-red-500",
+                        "bg-gradient-to-r bg-red-500"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "auto-cols-4 auto-cols-min",
+                        "auto-cols-min"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "auto-cols-fr auto-cols-12",
+                        "auto-cols-12"
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "auto-rows-px auto-rows-2.5",
+                        "auto-rows-2.5"
+                    ]
+                ],
+                [
+                    17,
+                    [
+                        "auto-cols-4 auto-rows-4",
+                        "auto-cols-4 auto-rows-4"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ImportantModifierTest.php": [
+        {
+            "method": "testItHandlesImportantModifierCorrectly",
+            "provider": "importantModifierProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "font-medium! font-bold!",
+                        "font-bold!"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "font-medium! font-bold! font-thin",
+                        "font-bold! font-thin"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "right-2! -inset-x-px!",
+                        "-inset-x-px!"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "focus:inline! focus:block!",
+                        "focus:block!"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[--my-var:20px]! [--my-var:30px]!",
+                        "[--my-var:30px]!"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "!font-medium !font-bold",
+                        "!font-bold"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "!font-medium !font-bold font-thin",
+                        "!font-bold font-thin"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "!right-2 !-inset-x-px",
+                        "!-inset-x-px"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "focus:!inline focus:!block",
+                        "focus:!block"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "![--my-var:20px] ![--my-var:30px]",
+                        "![--my-var:30px]"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "!leading-3 !text-lg/7",
+                        "!text-lg/7"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "leading-3! text-lg/7!",
+                        "text-lg/7!"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "hover:!leading-3 hover:!text-lg/7",
+                        "hover:!text-lg/7"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "!text-lg/7 !text-lg/9",
+                        "!text-lg/9"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ModifiersTest.php": [
+        {
+            "method": "testItHandlesConflictsAcrossPrefixModifiersCorrectly",
+            "provider": "conflictsAcrossPrefixModifiersProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "hover:block hover:inline",
+                        "hover:inline"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:block hover:focus:inline",
+                        "hover:block hover:focus:inline"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "hover:block hover:focus:inline focus:hover:inline",
+                        "hover:block focus:hover:inline"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "focus-within:inline focus-within:block",
+                        "focus-within:block"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesConflictsAcrossPostfixModifiersCorrectly",
+            "provider": "conflictsAcrossPostfixModifiersProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "text-lg/7 text-lg/8",
+                        "text-lg/8"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "text-lg/none leading-9",
+                        "text-lg/none leading-9"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "leading-9 text-lg/none",
+                        "text-lg/none"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "w-full w-1/2",
+                        "w-1/2"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesConflictsAcrossPostfixModifiersWithCustomConfigurationCorrectly",
+            "provider": "conflictsAcrossPostfixModifiersWithCustomConfigurationProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "foo-1/2 foo-2/3",
+                        "foo-2/3"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "bar-1 bar-2",
+                        "bar-2"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "bar-1 baz-1",
+                        "bar-1 baz-1"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "bar-1/2 bar-2",
+                        "bar-2"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "bar-2 bar-1/2",
+                        "bar-1/2"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "bar-1 baz-1/2",
+                        "baz-1/2"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/NegativeValuesTest.php": [
+        {
+            "method": "testItHandlesNegativeValuesConflictsCorrectly",
+            "provider": "negativeValuesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "-m-2 -m-5",
+                        "-m-5"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "-top-12 -top-2000",
+                        "-top-2000"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesPositiveAndNegativeValuesCorrectly",
+            "provider": "positiveAndNegativeValuesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "-m-2 m-auto",
+                        "m-auto"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "top-12 -top-69",
+                        "-top-69"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesNegativeGroupValuesCorrectly",
+            "provider": "negativeGroupValuesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "-right-1 inset-x-1",
+                        "inset-x-1"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:focus:-right-1 focus:hover:inset-x-1",
+                        "focus:hover:inset-x-1"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/NonConflictingClassesTest.php": [
+        {
+            "method": "testItMergesNonConflictingClassesCorrectly",
+            "provider": "nonConflictingClassesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "border-t border-white/10",
+                        "border-t border-white/10"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "border-t border-white",
+                        "border-t border-white"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "text-3.5xl text-black",
+                        "text-3.5xl text-black"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/NonTailwindClassesTest.php": [
+        {
+            "method": "testItDoesNotAlterNonTailwindClassesCorrectly",
+            "provider": "nonTailwindClassesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "non-tailwind-class inline block",
+                        "non-tailwind-class block"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "inline block inline-1",
+                        "block inline-1"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "inline block i-inline",
+                        "block i-inline"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "focus:inline focus:block focus:inline-1",
+                        "focus:block focus:inline-1"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/PerSideBorderColorsTest.php": [
+        {
+            "method": "testItMergesClassesWithPerSideBorderColorsCorrectly",
+            "provider": "perSideBorderColorsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "border-t-some-blue border-t-other-blue",
+                        "border-t-other-blue"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "border-t-some-blue border-some-blue",
+                        "border-some-blue"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "border-some-blue border-s-some-blue",
+                        "border-some-blue border-s-some-blue"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "border-e-some-blue border-some-blue",
+                        "border-some-blue"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/PrefixesTest.php": [
+        {
+            "method": "testItHandlesBasicMergesWithPrefixConfigCorrectly",
+            "provider": "configPrefixProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "tw:block tw:hidden",
+                        "tw:hidden"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "block hidden",
+                        "block hidden"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "tw:p-3 tw:p-2",
+                        "tw:p-2"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "p-3 p-2",
+                        "p-3 p-2"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "tw:right-0! tw:inset-0!",
+                        "tw:inset-0!"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "tw:hover:focus:right-0! tw:focus:hover:inset-0!",
+                        "tw:focus:hover:inset-0!"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/PseudoVariantsTest.php": [
+        {
+            "method": "testItHandlesPseudoVariantsConflictCorrectly",
+            "provider": "pseudoVariantsConflictProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "empty:p-2 empty:p-3",
+                        "empty:p-3"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:empty:p-2 hover:empty:p-3",
+                        "hover:empty:p-3"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "read-only:p-2 read-only:p-3",
+                        "read-only:p-3"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesPseudoVariantGroupConflictsProviderCorrectly",
+            "provider": "pseudoVariantGroupConflictsProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "group-empty:p-2 group-empty:p-3",
+                        "group-empty:p-3"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "peer-empty:p-2 peer-empty:p-3",
+                        "peer-empty:p-3"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "group-empty:p-2 peer-empty:p-3",
+                        "group-empty:p-2 peer-empty:p-3"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "hover:group-empty:p-2 hover:group-empty:p-3",
+                        "hover:group-empty:p-3"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "group-read-only:p-2 group-read-only:p-3",
+                        "group-read-only:p-3"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/StandaloneClassesTest.php": [
+        {
+            "method": "testItHandlesStandaloneClassesCorrectly",
+            "provider": "standaloneClassesProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "inline block",
+                        "block"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "hover:block hover:inline",
+                        "hover:inline"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "hover:block hover:block",
+                        "hover:block"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "inline hover:inline focus:inline hover:block hover:focus:block",
+                        "inline focus:inline hover:block hover:focus:block"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "underline line-through",
+                        "line-through"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "line-through no-underline",
+                        "no-underline"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/TailwindCssVersionsTest.php": [
+        {
+            "method": "testItHandlesV33FeaturesCorrectly",
+            "provider": "v33Provider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "text-red text-lg/7 text-lg/8",
+                        "text-red text-lg/8"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        [
+                            "start-0 start-1",
+                            "end-0 end-1",
+                            "ps-0 ps-1 pe-0 pe-1",
+                            "ms-0 ms-1 me-0 me-1",
+                            "rounded-s-sm rounded-s-md rounded-e-sm rounded-e-md",
+                            "rounded-ss-sm rounded-ss-md rounded-ee-sm rounded-ee-md"
+                        ],
+                        "start-1 end-1 ps-1 pe-1 ms-1 me-1 rounded-s-md rounded-e-md rounded-ss-md rounded-ee-md"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "start-0 end-0 inset-0 ps-0 pe-0 p-0 ms-0 me-0 m-0 rounded-ss rounded-es rounded-s",
+                        "inset-0 p-0 m-0 rounded-s"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "hyphens-auto hyphens-manual",
+                        "hyphens-manual"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "from-0% from-10% from-[12.5%] via-0% via-10% via-[12.5%] to-0% to-10% to-[12.5%]",
+                        "from-[12.5%] via-[12.5%] to-[12.5%]"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "from-0% from-red",
+                        "from-0% from-red"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "list-image-none list-image-[url(./my-image.png)] list-image-[var(--value)]",
+                        "list-image-[var(--value)]"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "caption-top caption-bottom",
+                        "caption-bottom"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "line-clamp-2 line-clamp-none line-clamp-[10]",
+                        "line-clamp-[10]"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "delay-150 delay-0 duration-150 duration-0",
+                        "delay-0 duration-0"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "justify-normal justify-center justify-stretch",
+                        "justify-stretch"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "content-normal content-center content-stretch",
+                        "content-stretch"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "whitespace-nowrap whitespace-break-spaces",
+                        "whitespace-break-spaces"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesV34FeaturesCorrectly",
+            "provider": "v34Provider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "text-red text-lg/7 text-lg/8",
+                        "text-red text-lg/8"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        [
+                            "start-0 start-1",
+                            "end-0 end-1",
+                            "ps-0 ps-1 pe-0 pe-1",
+                            "ms-0 ms-1 me-0 me-1",
+                            "rounded-s-sm rounded-s-md rounded-e-sm rounded-e-md",
+                            "rounded-ss-sm rounded-ss-md rounded-ee-sm rounded-ee-md"
+                        ],
+                        "start-1 end-1 ps-1 pe-1 ms-1 me-1 rounded-s-md rounded-e-md rounded-ss-md rounded-ee-md"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "start-0 end-0 inset-0 ps-0 pe-0 p-0 ms-0 me-0 m-0 rounded-ss rounded-es rounded-s",
+                        "inset-0 p-0 m-0 rounded-s"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "hyphens-auto hyphens-manual",
+                        "hyphens-manual"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "from-0% from-10% from-[12.5%] via-0% via-10% via-[12.5%] to-0% to-10% to-[12.5%]",
+                        "from-[12.5%] via-[12.5%] to-[12.5%]"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "from-0% from-red",
+                        "from-0% from-red"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "list-image-none list-image-[url(./my-image.png)] list-image-[var(--value)]",
+                        "list-image-[var(--value)]"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "caption-top caption-bottom",
+                        "caption-bottom"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "line-clamp-2 line-clamp-none line-clamp-[10]",
+                        "line-clamp-[10]"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "delay-150 delay-0 duration-150 duration-0",
+                        "delay-0 duration-0"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "justify-normal justify-center justify-stretch",
+                        "justify-stretch"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "content-normal content-center content-stretch",
+                        "content-stretch"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "whitespace-nowrap whitespace-break-spaces",
+                        "whitespace-break-spaces"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesV40FeaturesCorrectly",
+            "provider": "v40Provider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "transform-3d transform-flat",
+                        "transform-flat"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "rotate-12 rotate-x-2 rotate-none rotate-y-3",
+                        "rotate-x-2 rotate-none rotate-y-3"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "perspective-dramatic perspective-none perspective-midrange",
+                        "perspective-midrange"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "perspective-origin-center perspective-origin-top-left",
+                        "perspective-origin-top-left"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "bg-linear-to-r bg-linear-45",
+                        "bg-linear-45"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "bg-linear-to-r bg-radial-[something] bg-conic-10",
+                        "bg-conic-10"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "bg-conic bg-conic-10",
+                        "bg-conic-10"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "bg-conic-10 bg-conic",
+                        "bg-conic"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "bg-radial bg-conic/decreasing",
+                        "bg-conic/decreasing"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "bg-red-500 bg-conic",
+                        "bg-red-500 bg-conic"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "ring-4 ring-orange inset-ring inset-ring-3 inset-ring-blue",
+                        "ring-4 ring-orange inset-ring-3 inset-ring-blue"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "field-sizing-content field-sizing-fixed",
+                        "field-sizing-fixed"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "scheme-normal scheme-dark",
+                        "scheme-dark"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "font-stretch-expanded font-stretch-[66.66%] font-stretch-50%",
+                        "font-stretch-50%"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "shadow-inner shadow-lg",
+                        "shadow-lg"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "shadow-lg shadow-inner",
+                        "shadow-inner"
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "shadow-initial shadow-inner",
+                        "shadow-initial shadow-inner"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesV42FeaturesCorrectly",
+            "provider": "v42Provider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "inset-s-1 inset-s-2",
+                        "inset-s-2"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "inset-e-1 inset-e-2",
+                        "inset-e-2"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "inset-bs-1 inset-bs-2",
+                        "inset-bs-2"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "inset-be-1 inset-be-2",
+                        "inset-be-2"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "start-1 inset-s-2",
+                        "inset-s-2"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "inset-s-1 start-2",
+                        "start-2"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "end-1 inset-e-2",
+                        "inset-e-2"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "inset-e-1 end-2",
+                        "end-2"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "inset-s-1 inset-e-2 inset-bs-3 inset-be-4 inset-0",
+                        "inset-0"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "inset-0 inset-s-1 inset-bs-1",
+                        "inset-0 inset-s-1 inset-bs-1"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "inset-y-1 inset-bs-2 inset-be-3",
+                        "inset-y-1 inset-bs-2 inset-be-3"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "top-1 inset-bs-2 bottom-3 inset-be-4",
+                        "top-1 inset-bs-2 bottom-3 inset-be-4"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "pbs-1 pbs-2",
+                        "pbs-2"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "pbe-1 pbe-2",
+                        "pbe-2"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "mbs-1 mbs-2",
+                        "mbs-2"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "mbe-1 mbe-2",
+                        "mbe-2"
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "pt-1 pbs-2",
+                        "pt-1 pbs-2"
+                    ]
+                ],
+                [
+                    17,
+                    [
+                        "pb-1 pbe-2",
+                        "pb-1 pbe-2"
+                    ]
+                ],
+                [
+                    18,
+                    [
+                        "mt-1 mbs-2",
+                        "mt-1 mbs-2"
+                    ]
+                ],
+                [
+                    19,
+                    [
+                        "mb-1 mbe-2",
+                        "mb-1 mbe-2"
+                    ]
+                ],
+                [
+                    20,
+                    [
+                        "p-0 pbs-1 pbe-1",
+                        "p-0 pbs-1 pbe-1"
+                    ]
+                ],
+                [
+                    21,
+                    [
+                        "pbs-1 pbe-1 p-0",
+                        "p-0"
+                    ]
+                ],
+                [
+                    22,
+                    [
+                        "m-0 mbs-1 mbe-1",
+                        "m-0 mbs-1 mbe-1"
+                    ]
+                ],
+                [
+                    23,
+                    [
+                        "mbs-1 mbe-1 m-0",
+                        "m-0"
+                    ]
+                ],
+                [
+                    24,
+                    [
+                        "py-1 pbs-2 pbe-3",
+                        "py-1 pbs-2 pbe-3"
+                    ]
+                ],
+                [
+                    25,
+                    [
+                        "my-1 mbs-2 mbe-3",
+                        "my-1 mbs-2 mbe-3"
+                    ]
+                ],
+                [
+                    26,
+                    [
+                        "scroll-pbs-1 scroll-pbs-2",
+                        "scroll-pbs-2"
+                    ]
+                ],
+                [
+                    27,
+                    [
+                        "scroll-pbe-1 scroll-pbe-2",
+                        "scroll-pbe-2"
+                    ]
+                ],
+                [
+                    28,
+                    [
+                        "scroll-mbs-1 scroll-mbs-2",
+                        "scroll-mbs-2"
+                    ]
+                ],
+                [
+                    29,
+                    [
+                        "scroll-mbe-1 scroll-mbe-2",
+                        "scroll-mbe-2"
+                    ]
+                ],
+                [
+                    30,
+                    [
+                        "scroll-pt-1 scroll-pbs-2",
+                        "scroll-pt-1 scroll-pbs-2"
+                    ]
+                ],
+                [
+                    31,
+                    [
+                        "scroll-pb-1 scroll-pbe-2",
+                        "scroll-pb-1 scroll-pbe-2"
+                    ]
+                ],
+                [
+                    32,
+                    [
+                        "scroll-mt-1 scroll-mbs-2",
+                        "scroll-mt-1 scroll-mbs-2"
+                    ]
+                ],
+                [
+                    33,
+                    [
+                        "scroll-mb-1 scroll-mbe-2",
+                        "scroll-mb-1 scroll-mbe-2"
+                    ]
+                ],
+                [
+                    34,
+                    [
+                        "scroll-p-0 scroll-pbs-1 scroll-pbe-1",
+                        "scroll-p-0 scroll-pbs-1 scroll-pbe-1"
+                    ]
+                ],
+                [
+                    35,
+                    [
+                        "scroll-pbs-1 scroll-pbe-1 scroll-p-0",
+                        "scroll-p-0"
+                    ]
+                ],
+                [
+                    36,
+                    [
+                        "scroll-m-0 scroll-mbs-1 scroll-mbe-1",
+                        "scroll-m-0 scroll-mbs-1 scroll-mbe-1"
+                    ]
+                ],
+                [
+                    37,
+                    [
+                        "scroll-mbs-1 scroll-mbe-1 scroll-m-0",
+                        "scroll-m-0"
+                    ]
+                ],
+                [
+                    38,
+                    [
+                        "scroll-py-1 scroll-pbs-2 scroll-pbe-3",
+                        "scroll-py-1 scroll-pbs-2 scroll-pbe-3"
+                    ]
+                ],
+                [
+                    39,
+                    [
+                        "scroll-my-1 scroll-mbs-2 scroll-mbe-3",
+                        "scroll-my-1 scroll-mbs-2 scroll-mbe-3"
+                    ]
+                ],
+                [
+                    40,
+                    [
+                        "border-bs-1 border-bs-2",
+                        "border-bs-2"
+                    ]
+                ],
+                [
+                    41,
+                    [
+                        "border-be-1 border-be-2",
+                        "border-be-2"
+                    ]
+                ],
+                [
+                    42,
+                    [
+                        "border-bs-red border-bs-blue",
+                        "border-bs-blue"
+                    ]
+                ],
+                [
+                    43,
+                    [
+                        "border-be-red border-be-blue",
+                        "border-be-blue"
+                    ]
+                ],
+                [
+                    44,
+                    [
+                        "border-2 border-bs-4 border-be-6",
+                        "border-2 border-bs-4 border-be-6"
+                    ]
+                ],
+                [
+                    45,
+                    [
+                        "border-bs-4 border-be-6 border-2",
+                        "border-2"
+                    ]
+                ],
+                [
+                    46,
+                    [
+                        "border-red border-bs-blue border-be-green",
+                        "border-red border-bs-blue border-be-green"
+                    ]
+                ],
+                [
+                    47,
+                    [
+                        "border-bs-blue border-be-green border-red",
+                        "border-red"
+                    ]
+                ],
+                [
+                    48,
+                    [
+                        "border-y-2 border-bs-4 border-be-6",
+                        "border-y-2 border-bs-4 border-be-6"
+                    ]
+                ],
+                [
+                    49,
+                    [
+                        "border-t-2 border-bs-4 border-b-6 border-be-8",
+                        "border-t-2 border-bs-4 border-b-6 border-be-8"
+                    ]
+                ],
+                [
+                    50,
+                    [
+                        "border-y-red border-bs-blue border-be-green",
+                        "border-y-red border-bs-blue border-be-green"
+                    ]
+                ],
+                [
+                    51,
+                    [
+                        "inline-1/2 inline-3/4",
+                        "inline-3/4"
+                    ]
+                ],
+                [
+                    52,
+                    [
+                        "block-1/2 block-3/4",
+                        "block-3/4"
+                    ]
+                ],
+                [
+                    53,
+                    [
+                        "min-inline-auto min-inline-full",
+                        "min-inline-full"
+                    ]
+                ],
+                [
+                    54,
+                    [
+                        "max-inline-none max-inline-10",
+                        "max-inline-10"
+                    ]
+                ],
+                [
+                    55,
+                    [
+                        "min-block-auto min-block-lh min-block-10",
+                        "min-block-10"
+                    ]
+                ],
+                [
+                    56,
+                    [
+                        "max-block-none max-block-lh max-block-10",
+                        "max-block-10"
+                    ]
+                ],
+                [
+                    57,
+                    [
+                        "inline-2xl inline-3xl",
+                        "inline-3xl"
+                    ]
+                ],
+                [
+                    58,
+                    [
+                        "min-inline-xs min-inline-1/2",
+                        "min-inline-1/2"
+                    ]
+                ],
+                [
+                    59,
+                    [
+                        "max-inline-svw max-inline-xl",
+                        "max-inline-xl"
+                    ]
+                ],
+                [
+                    60,
+                    [
+                        "w-10 inline-20",
+                        "w-10 inline-20"
+                    ]
+                ],
+                [
+                    61,
+                    [
+                        "h-10 block-20",
+                        "h-10 block-20"
+                    ]
+                ],
+                [
+                    62,
+                    [
+                        "size-10 inline-20 block-30",
+                        "size-10 inline-20 block-30"
+                    ]
+                ],
+                [
+                    63,
+                    [
+                        "min-w-10 min-inline-20",
+                        "min-w-10 min-inline-20"
+                    ]
+                ],
+                [
+                    64,
+                    [
+                        "max-h-10 max-block-20",
+                        "max-h-10 max-block-20"
+                    ]
+                ],
+                [
+                    65,
+                    [
+                        "font-features-[\"smcp\"] font-features-[\"onum\"]",
+                        "font-features-[\"onum\"]"
+                    ]
+                ],
+                [
+                    66,
+                    [
+                        "font-features-[var(--font-features)] font-features-[\"liga\",\"dlig\"]",
+                        "font-features-[\"liga\",\"dlig\"]"
+                    ]
+                ],
+                [
+                    67,
+                    [
+                        "tabular-nums font-features-[\"smcp\"]",
+                        "tabular-nums font-features-[\"smcp\"]"
+                    ]
+                ],
+                [
+                    68,
+                    [
+                        "font-features-[\"smcp\"] normal-nums",
+                        "font-features-[\"smcp\"] normal-nums"
+                    ]
+                ],
+                [
+                    69,
+                    [
+                        "font-sans font-features-[\"smcp\"]",
+                        "font-sans font-features-[\"smcp\"]"
+                    ]
+                ],
+                [
+                    70,
+                    [
+                        "aspect-8/11 aspect-8.5/11",
+                        "aspect-8.5/11"
+                    ]
+                ],
+                [
+                    71,
+                    [
+                        "w-8/11 w-8.5/11",
+                        "w-8.5/11"
+                    ]
+                ],
+                [
+                    72,
+                    [
+                        "inset-1/2 inset-1.25/2.5",
+                        "inset-1.25/2.5"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandlesV43FeaturesCorrectly",
+            "provider": "v43Provider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "scrollbar-auto scrollbar-thin scrollbar-none",
+                        "scrollbar-none"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "scrollbar-thin scrollbar-auto",
+                        "scrollbar-auto"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "zoom-100 zoom-125",
+                        "zoom-125"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "zoom-[1.5] zoom-100",
+                        "zoom-100"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "tab-4 tab-8",
+                        "tab-8"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "tab-[4] tab-4",
+                        "tab-4"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "@container @container-size",
+                        "@container-size"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "@container-normal @container-size",
+                        "@container-size"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "@container-size @container",
+                        "@container"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "@container/sidebar @container/main",
+                        "@container/main"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "@container-size/sidebar @container-size/main",
+                        "@container-size/main"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "@container-normal/sidebar @container-normal/main",
+                        "@container-normal/main"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "@container @container/sidebar",
+                        "@container/sidebar"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "@container-size @container-size/main",
+                        "@container-size/main"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "text-lg text-[1rex]",
+                        "text-[1rex]"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "text-red-500 text-[1rex]",
+                        "text-red-500 text-[1rex]"
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "text-lg text-[1ic] text-[1rcap] text-[1dvmin]",
+                        "text-[1dvmin]"
+                    ]
+                ],
+                [
+                    17,
+                    [
+                        "border-2 border-[1rch]",
+                        "border-[1rch]"
+                    ]
+                ],
+                [
+                    18,
+                    [
+                        "border-red-500 border-[1ric]",
+                        "border-red-500 border-[1ric]"
+                    ]
+                ],
+                [
+                    19,
+                    [
+                        "text-lg text-[2Q]",
+                        "text-[2Q]"
+                    ]
+                ],
+                [
+                    20,
+                    [
+                        "text-red-500 text-[2Q]",
+                        "text-red-500 text-[2Q]"
+                    ]
+                ],
+                [
+                    21,
+                    [
+                        "text-lg text-[--spacing(4)]",
+                        "text-[--spacing(4)]"
+                    ]
+                ],
+                [
+                    22,
+                    [
+                        "text-[--spacing(4)] text-red-500",
+                        "text-[--spacing(4)] text-red-500"
+                    ]
+                ],
+                [
+                    23,
+                    [
+                        "border-2 border-[--spacing(1)]",
+                        "border-[--spacing(1)]"
+                    ]
+                ],
+                [
+                    24,
+                    [
+                        "text-red-500 text-[--alpha(red/20%)]",
+                        "text-[--alpha(red/20%)]"
+                    ]
+                ],
+                [
+                    25,
+                    [
+                        "text-[--alpha(red/20%)] text-lg",
+                        "text-[--alpha(red/20%)] text-lg"
+                    ]
+                ],
+                [
+                    26,
+                    [
+                        "hover:!text-lg hover:!text-[--spacing(4)]",
+                        "hover:!text-[--spacing(4)]"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/TailwindMergeTest.php": [
+        {
+            "method": "testItHandleBasicMergesCorrectly",
+            "provider": "basicMergeProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "mix-blend-normal mix-blend-multiply",
+                        "mix-blend-multiply"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "h-10 h-min",
+                        "h-min"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "stroke-black stroke-1",
+                        "stroke-black stroke-1"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "stroke-2 stroke-[3]",
+                        "stroke-[3]"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "outline-black outline-1",
+                        "outline-black outline-1"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "grayscale-0 grayscale-[50%]",
+                        "grayscale-[50%]"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "grow grow-[2]",
+                        "grow-[2]"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "h-10 lg:h-12 lg:h-20",
+                        "h-10 lg:h-20"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "text-black dark:text-white dark:text-gray-700",
+                        "text-black dark:text-gray-700"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testItHandleBasicMergesWithConfigCorrectly",
+            "provider": "configMergeProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "",
+                        ""
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "my-modifier:fooKey-bar my-modifier:fooKey-baz",
+                        "my-modifier:fooKey-baz"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "other-modifier:fooKey-bar other-modifier:fooKey-baz",
+                        "other-modifier:fooKey-baz"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "group fooKey-bar",
+                        "fooKey-bar"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "fooKey-bar group",
+                        "group"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "group other-2",
+                        "group other-2"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "other-2 group",
+                        "group"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/ThemeTest.php": [
+        {
+            "method": "testThemeScaleCanBeExtendedCorrectly",
+            "provider": "configThemeScaleProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "p-3 p-my-space p-my-margin",
+                        "p-my-space p-my-margin"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "leading-3 leading-my-space leading-my-leading",
+                        "leading-my-leading"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "leading-my-leading leading-none",
+                        "leading-none"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "leading-none leading-my-leading",
+                        "leading-my-leading"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "leading-4 leading-none",
+                        "leading-none"
+                    ]
+                ]
+            ]
+        },
+        {
+            "method": "testThemeObjectCanBeExtendedCorrectly",
+            "provider": "configThemeObjectProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "p-3 p-hello p-hallo",
+                        "p-3 p-hello p-hallo"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "px-3 px-hello px-hallo",
+                        "px-hallo"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/UpstreamConfigParityTest.php": [
+        {
+            "method": "testItMatchesTailwindMerge",
+            "provider": "upstreamParityProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "outline outline-2",
+                        "outline-2"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "outline-2 outline",
+                        "outline"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "outline outline-red-500",
+                        "outline outline-red-500"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "outline-(--x) outline-red-500",
+                        "outline-red-500"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "outline-(length:--x) outline-2",
+                        "outline-2"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "diagonal-fractions stacked-fractions",
+                        "stacked-fractions"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "backdrop-invert backdrop-invert-0",
+                        "backdrop-invert-0"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "perspective-origin-left-top perspective-origin-center",
+                        "perspective-origin-center"
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "delay-initial delay-100",
+                        "delay-initial delay-100"
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "skew-px skew-2",
+                        "skew-px skew-2"
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "skew-x-px skew-x-2",
+                        "skew-x-px skew-x-2"
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "inset-shadow-(--x) inset-shadow-red-500",
+                        "inset-shadow-(--x) inset-shadow-red-500"
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "inset-shadow-(shadow:--x) inset-shadow-sm",
+                        "inset-shadow-sm"
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "text-shadow-sm text-shadow-lg",
+                        "text-shadow-lg"
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "opacity-(--x) opacity-50",
+                        "opacity-50"
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "mask-radial-(--x) mask-radial-[circle]",
+                        "mask-radial-[circle]"
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "mask-conic-45 mask-conic-90",
+                        "mask-conic-90"
+                    ]
+                ],
+                [
+                    17,
+                    [
+                        "mask-linear-from-(--x) mask-linear-from-red-500",
+                        "mask-linear-from-red-500"
+                    ]
+                ],
+                [
+                    18,
+                    [
+                        "mask-linear-from-(position:--x) mask-linear-from-10",
+                        "mask-linear-from-10"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Feature/WhitespaceTest.php": [
+        {
+            "method": "testItTreatsEveryWhitespaceRunAsASeparator",
+            "provider": "whitespaceProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "p-2 p-4",
+                        "p-4"
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "p-2  p-4",
+                        "p-4"
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "  p-2 p-4  ",
+                        "p-4"
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "p-2\np-4",
+                        "p-4"
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "p-2\tp-4",
+                        "p-4"
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "p-2\r\np-4",
+                        "p-4"
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "flex\n    p-2\n    md:p-4\n    p-6",
+                        "flex md:p-4 p-6"
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "",
+                        ""
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "   ",
+                        ""
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "\n\t ",
+                        ""
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "p-4",
+                        "p-4"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/LruCacheTest.php": [
+        {
+            "method": "testItServesFalsyValuesFromTheCache",
+            "provider": "falsyValueProvider",
+            "rows": [
+                [
+                    "empty string",
+                    [
+                        ""
+                    ]
+                ],
+                [
+                    "zero string",
+                    [
+                        "0"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/AnyNonArbitraryValidatorTest.php": [
+        {
+            "method": "testIsAnyNonArbitraryValue",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "test",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "1234-hello-world",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[hello",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "hello]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[)",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[hello)",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[test]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "[label:test]",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "(test)",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "(label:test)",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/AnyValidatorTest.php": [
+        {
+            "method": "testIsAnyValue",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "something",
+                        true
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueFamilyNameValidatorTest.php": [
+        {
+            "method": "testIsArbitraryFamilyName",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[family-name:Open_Sans]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[family-name:var(--my-font)]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[Open_Sans]",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[number:400]",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[weight:400]",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "family-name:test",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "(family-name:test)",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueImageValidatorTest.php": [
+        {
+            "method": "testIsArbitraryImage",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[url:var(--my-url)]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[url(something)]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[url:bla]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[image:bla]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[linear-gradient(something)]",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[repeating-conic-gradient(something)]",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[var(--my-url)]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "[bla]",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "url:2px",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "url(2px)",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueLengthValidatorTest.php": [
+        {
+            "method": "testIsArbitraryLength",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[3.7%]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[481px]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[19.1rem]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[50vw]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[56vh]",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[length:var(--arbitrary)]",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[1cap]",
+                        true
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "[1ic]",
+                        true
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "[1rex]",
+                        true
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "[1rch]",
+                        true
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "[1rcap]",
+                        true
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "[1ric]",
+                        true
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "[1svi]",
+                        true
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "[1lvb]",
+                        true
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "[1dvmin]",
+                        true
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "[1dvmax]",
+                        true
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "[2Q]",
+                        true
+                    ]
+                ],
+                [
+                    17,
+                    [
+                        "[--spacing(4)]",
+                        true
+                    ]
+                ],
+                [
+                    18,
+                    [
+                        "[calc(--spacing(4)-1px)]",
+                        true
+                    ]
+                ],
+                [
+                    19,
+                    [
+                        "[0:2px]",
+                        false
+                    ]
+                ],
+                [
+                    20,
+                    [
+                        "1",
+                        false
+                    ]
+                ],
+                [
+                    21,
+                    [
+                        "3px",
+                        false
+                    ]
+                ],
+                [
+                    22,
+                    [
+                        "1d5",
+                        false
+                    ]
+                ],
+                [
+                    23,
+                    [
+                        "[1]",
+                        false
+                    ]
+                ],
+                [
+                    24,
+                    [
+                        "[12px",
+                        false
+                    ]
+                ],
+                [
+                    25,
+                    [
+                        "12px]",
+                        false
+                    ]
+                ],
+                [
+                    26,
+                    [
+                        "one",
+                        false
+                    ]
+                ],
+                [
+                    27,
+                    [
+                        "[color(display-p3_1_0_0/50%)]",
+                        false
+                    ]
+                ],
+                [
+                    28,
+                    [
+                        "[light-dark(white,rgb(0_0_0/50%))]",
+                        false
+                    ]
+                ],
+                [
+                    29,
+                    [
+                        "[--alpha(red/20%)]",
+                        false
+                    ]
+                ],
+                [
+                    30,
+                    [
+                        "[2q]",
+                        false
+                    ]
+                ],
+                [
+                    31,
+                    [
+                        "[var(--spacing)]",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueNumberValidatorTest.php": [
+        {
+            "method": "testIsArbitraryNumber",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[number:black]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[number:bla]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[number:230]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[450]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[2px]",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[bla]",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[black]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "black",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "450",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValuePositionValidatorTest.php": [
+        {
+            "method": "testIsArbitraryPosition",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[position:2px]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[position:bla]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[percentage:bla]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[2px]",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[bla]",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "position:2px",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueShadowValidatorTest.php": [
+        {
+            "method": "testIsArbitraryShadow",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[0_35px_60px_-15px_rgba(0,0,0,0.3)]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[inset_0_1px_0,inset_0_-1px_0]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[0_0_#00f]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[.5rem_0_rgba(5,5,5,5)]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[-.5rem_0_#123456]",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[0.5rem_-0_#123456]",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[0.5rem_-0.005vh_#123456]",
+                        true
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "[0.5rem_-0.005vh]",
+                        true
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "[rgba(5,5,5,5)]",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "[#00f]",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "[something-else]",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueSizeValidatorTest.php": [
+        {
+            "method": "testIsArbitrarySize",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[size:2px]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[size:bla]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[length:bla]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[2px]",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[bla]",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "size:2px",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[percentage:bla]",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueValidatorTest.php": [
+        {
+            "method": "testIsArbitraryValue",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[1]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[bla]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[not-an-arbitrary-value?]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[auto,auto,minmax(0,1fr),calc(100vw-50%)]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[]",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[1",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "1]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "1",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "one",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "o[n]e",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryValueWeightValidatorTest.php": [
+        {
+            "method": "testIsArbitraryWeight",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "[weight:400]",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "[weight:bold]",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "[number:400]",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[number:var(--my-weight)]",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[400]",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[bold]",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[family-name:test]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "weight:400",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "(weight:400)",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "[0:red]",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "[0:400]",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableFamilyNameValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariableFamilyName",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(family-name:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(test)",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "family-name:test",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableImageValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariableImage",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(image:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(url:test)",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "(test)",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "image:test",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableLengthValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariableLength",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(length:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(test)",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "length:test",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariablePositionValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariablePosition",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(position:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(test)",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "position:test",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "percentage:test",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableShadowValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariableShadow",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(shadow:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(test)",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "shadow:test",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableSizeValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariableSize",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(size:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(length:test)",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "(test)",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "size:test",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "(percentage:test)",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariable",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(1)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(bla)",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(not-an-arbitrary-value?)",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "(--my-arbitrary-variable)",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "(label:--my-arbitrary-variable)",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "()",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "(1",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "1)",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "1",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "one",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "o[n]e",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/ArbitraryVariableWeightValidatorTest.php": [
+        {
+            "method": "testIsArbitraryVariableWeight",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "(weight:test)",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "(number:test)",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "(--my-weight)",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "(other:test)",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "weight:test",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[weight:test]",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "(0:test)",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/FractionValidatorTest.php": [
+        {
+            "method": "testIsInteger",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "1/2",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "123/209",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "1",
+                        false
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "1/2/3",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[1/2]",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/IntegerValidatorTest.php": [
+        {
+            "method": "testIsInteger",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "1",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "123",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "8312",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "[8312]",
+                        false
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "[2]",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[8312px]",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[8312%]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "[8312rem]",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "8312.2",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "1.2",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "one",
+                        false
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "1/2",
+                        false
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "1%",
+                        false
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "1px",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/LengthValidatorTest.php": [
+        {
+            "method": "testIsLength",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "1",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "1023713",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "1.5",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "1231.503761",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "px",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "full",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "screen",
+                        true
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "1/2",
+                        true
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "123/345",
+                        true
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "[3.7%]",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "[481px]",
+                        false
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "[19.1rem]",
+                        false
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "[50vw]",
+                        false
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "[56vh]",
+                        false
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "[length:var(--arbitrary)]",
+                        false
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "1d5",
+                        false
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "[1]",
+                        false
+                    ]
+                ],
+                [
+                    17,
+                    [
+                        "[12px",
+                        false
+                    ]
+                ],
+                [
+                    18,
+                    [
+                        "12px]",
+                        false
+                    ]
+                ],
+                [
+                    19,
+                    [
+                        "one",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/NamedContainerQueryValidatorTest.php": [
+        {
+            "method": "testIsNamedContainerQuery",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "@container/sidebar",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "@container/main",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "@container/a",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "@container-size/sidebar",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "@container-size/main",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "@container-normal/sidebar",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "@container-normal/main",
+                        true
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "@container",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "@container-size",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "@container-normal",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "@container/",
+                        false
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "@container-size/",
+                        false
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "@container-normal/",
+                        false
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "container/sidebar",
+                        false
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "@containers/sidebar",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/NumberValidatorTest.php": [
+        {
+            "method": "testIsNumber",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "1",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "123",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "8312",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "8312.2",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "1.2",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "[8312]",
+                        false
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "[2]",
+                        false
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "[8312px]",
+                        false
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "[8312%]",
+                        false
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "[8312rem]",
+                        false
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "one",
+                        false
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "1/2",
+                        false
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "1%",
+                        false
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "1px",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/PercentValidatorTest.php": [
+        {
+            "method": "testIsPercent",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "1%",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "100.001%",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        ".01%",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "0%",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "0",
+                        false
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "one%",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ],
+    "Unit/Validators/TshirtSizeValidatorTest.php": [
+        {
+            "method": "testIsTshirtSize",
+            "provider": "valueProvider",
+            "rows": [
+                [
+                    0,
+                    [
+                        "xs",
+                        true
+                    ]
+                ],
+                [
+                    1,
+                    [
+                        "sm",
+                        true
+                    ]
+                ],
+                [
+                    2,
+                    [
+                        "md",
+                        true
+                    ]
+                ],
+                [
+                    3,
+                    [
+                        "lg",
+                        true
+                    ]
+                ],
+                [
+                    4,
+                    [
+                        "xl",
+                        true
+                    ]
+                ],
+                [
+                    5,
+                    [
+                        "2xl",
+                        true
+                    ]
+                ],
+                [
+                    6,
+                    [
+                        "2.5xl",
+                        true
+                    ]
+                ],
+                [
+                    7,
+                    [
+                        "10xl",
+                        true
+                    ]
+                ],
+                [
+                    8,
+                    [
+                        "2xs",
+                        true
+                    ]
+                ],
+                [
+                    9,
+                    [
+                        "2lg",
+                        true
+                    ]
+                ],
+                [
+                    10,
+                    [
+                        "",
+                        false
+                    ]
+                ],
+                [
+                    11,
+                    [
+                        "hello",
+                        false
+                    ]
+                ],
+                [
+                    12,
+                    [
+                        "1",
+                        false
+                    ]
+                ],
+                [
+                    13,
+                    [
+                        "xl3",
+                        false
+                    ]
+                ],
+                [
+                    14,
+                    [
+                        "2xl3",
+                        false
+                    ]
+                ],
+                [
+                    15,
+                    [
+                        "-xl",
+                        false
+                    ]
+                ],
+                [
+                    16,
+                    [
+                        "[sm]",
+                        false
+                    ]
+                ]
+            ]
+        }
+    ]
+}
