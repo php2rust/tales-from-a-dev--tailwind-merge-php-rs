@@ -1,0 +1,29 @@
+[package]
+name = "php2rust-tailwind-merge"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of tales-from-a-dev/tailwind-merge-php: merges Tailwind CSS class lists without conflicts"
+autotests = false
+
+[lib]
+name = "tailwind_merge"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+serde_json = { workspace = true }
+php-value = { workspace = true }
+php2rust-regex = { workspace = true }
+psr-simple-cache = { workspace = true }
+twox-hash = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+serde_json = { workspace = true, features = ["preserve_order"] }
+
+[lints]
+workspace = true

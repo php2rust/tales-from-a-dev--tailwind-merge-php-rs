@@ -17,7 +17,9 @@ reduce complexity, and make each component easier to develop and maintain.
 packages.** They provide building blocks for converting applications to Rust;
 they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
-dAn unofficial Rust port of
+documented scope.
+
+An unofficial Rust port of
 [tales-from-a-dev/tailwind-merge-php](https://github.com/tales-from-a-dev/tailwind-merge-php),
 which merges Tailwind CSS class lists and resolves the conflicts between
 them. symfony--ux-rs's ux-toolkit crate uses it through the
@@ -31,9 +33,6 @@ follow older tailwind-merge (JS) versions and have neither this port's
 configuration API (theme, class groups, conflicting groups, prefix, PHP
 callables as validators) nor its output for Tailwind CSS v4 class names,
 which the ux-toolkit tests compare byte for byte.
-
-e byte for
-byte.
 
 ## Checks
 
