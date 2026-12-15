@@ -11,7 +11,7 @@
 # (COMPOSER_PREFER_SOURCE=1 installs from Git where dist archives are not
 # reachable; CA_BUNDLE names a CA file for a proxy).
 #
-# Targets: default-config
+# Targets: default-config, default-class-map, providers
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
@@ -49,5 +49,7 @@ target=${1:?usage: scripts/record.sh TARGET}
 install
 case "$target" in
     default-config) record default_config default_config.json ;;
+    default-class-map) record default_class_map default_class_map.json ;;
+    providers) data=crates/tailwind-merge/tests/data record providers providers.json ;;
     *) echo "unknown target: $target" >&2; exit 2 ;;
 esac
