@@ -1,0 +1,6 @@
+{
+    "description": "The PHP oracle's packages: tales-from-a-dev/tailwind-merge-php at the version this port follows (installed by scripts/record.sh into upstream/oracle-vendor).",
+    "require": {
+        "tales-from-a-dev/tailwind-merge-php": "0.5.1"
+    }
+}
