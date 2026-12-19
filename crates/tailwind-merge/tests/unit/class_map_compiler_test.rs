@@ -7,7 +7,7 @@
 //! out (see the crate README).
 
 use php_value::object::Closure;
-use php_value::{Key, PhpArray, Value};
+use php_value::{Key, PhpArray, Thrown, Value};
 use tailwind_merge::support::class_group_utils::{ClassGroupUtils, string_lists};
 use tailwind_merge::support::class_map::ClassMap;
 use tailwind_merge::support::class_map_compiler::{ClassMapCompiler, CompiledClassMap};
@@ -87,12 +87,12 @@ fn testCompiledLookupMatchesTrieWalk() {
         let expected = walk(&root, &class_name);
         assert_eq!(
             expected,
-            precompiled.get_class_group_id(&class_name),
+            precompiled.get_class_group_id(&class_name).unwrap(),
             "{class_name}"
         );
         assert_eq!(
             expected,
-            runtime.get_class_group_id(&class_name),
+            runtime.get_class_group_id(&class_name).unwrap(),
             "{class_name}"
         );
     }
@@ -137,13 +137,44 @@ fn testRuntimeCompilationKeepsCustomValidators() {
 
     assert_eq!(
         Some("font-size".to_owned()),
-        class_group_utils.get_class_group_id("text-hero")
+        class_group_utils.get_class_group_id("text-hero").unwrap()
     );
     assert_eq!(
         Some("font-size".to_owned()),
-        class_group_utils.get_class_group_id("text-2")
+        class_group_utils.get_class_group_id("text-2").unwrap()
     );
-    assert_eq!(None, class_group_utils.get_class_group_id("text-villain"));
+    assert_eq!(
+        None,
+        class_group_utils
+            .get_class_group_id("text-villain")
+            .unwrap()
+    );
+}
+
+/// What a validator closure throws comes out, and is not cached.
+#[test]
+fn a_validator_closure_that_throws() {
+    let throws = Closure::throwing_object(|_| Err(Thrown::new("Exception", "For test.", 0)));
+    let mut text = PhpArray::new();
+    text.push(throws).unwrap();
+    let mut definition = PhpArray::new();
+    definition.insert("text", Value::Array(text));
+    let mut group = PhpArray::new();
+    group.push(Value::Array(definition)).unwrap();
+    let mut class_groups = PhpArray::new();
+    class_groups.insert("font-size", Value::Array(group));
+    let mut class_group_utils = ClassGroupUtils::new(
+        PhpArray::new(),
+        class_groups,
+        string_lists(None),
+        string_lists(None),
+        false,
+    );
+
+    for _ in 0..2 {
+        let thrown = class_group_utils.get_class_group_id("text-hero");
+        assert_eq!(Err(Thrown::new("Exception", "For test.", 0)), thrown);
+    }
 }
 
 fn class_group_utils(
@@ -252,6 +283,6 @@ fn walk_recursive(
     class_part_object
         .validators
         .iter()
-        .find(|validator| validator.validator.call(&class_rest))
+        .find(|validator| validator.validator.call(&class_rest).unwrap())
         .map(|validator| validator.class_group_id.clone())
 }

@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::{error, fmt};
 
 use php_value::object::Closure;
-use php_value::{Key, PhpArray, Value, numeric, ops};
+use php_value::{Key, PhpArray, Thrown, Value, numeric, ops};
 use psr_simple_cache::{CacheInterface, Throwable};
 use twox_hash::XxHash3_64;
 
@@ -38,6 +38,8 @@ pub enum Error {
     Type(String),
     /// An exception of the injected PSR-16 pool.
     Cache(Throwable),
+    /// What a validator closure of the configuration throws.
+    Validator(Thrown),
 }
 
 impl fmt::Display for Error {
@@ -45,6 +47,7 @@ impl fmt::Display for Error {
         match self {
             Self::Type(message) => f.write_str(message),
             Self::Cache(error) => fmt::Display::fmt(error, f),
+            Self::Validator(thrown) => fmt::Display::fmt(thrown, f),
         }
     }
 }
@@ -207,7 +210,9 @@ impl TailwindMergeInterface for TailwindMerge {
         let class_list = flattened.join(" ");
 
         if self.cache.is_none() && self.lru_cache.is_none() {
-            return Ok(lock(&self.merger).merge(&class_list));
+            return lock(&self.merger)
+                .merge(&class_list)
+                .map_err(Error::Validator);
         }
 
         let key = xxh3(&format!("{}{class_list}", self.cache_key_prefix));
@@ -216,7 +221,9 @@ impl TailwindMergeInterface for TailwindMerge {
             return Ok(cached_value);
         }
 
-        let merged_classes = lock(&self.merger).merge(&class_list);
+        let merged_classes = lock(&self.merger)
+            .merge(&class_list)
+            .map_err(Error::Validator)?;
 
         self.set_cached(&key, &merged_classes)?;
 

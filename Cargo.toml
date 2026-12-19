@@ -10,8 +10,8 @@ resolver = "3"
 # repositories at once, override the git sources with local paths in an
 # uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "CT_NEXT" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "CT_NEXT" }
 
 # psr/simple-cache (php2rust/php-fig--simple-cache-rs): the PSR-16 pool
 # TailwindMerge can take, at the rev symfony--symfony-rs uses.
@@ -156,5 +156,5 @@ debug = "line-tables-only"
 # patch uses the old repository name compatibility-tools-rs, which GitHub
 # redirects (301) to php2rust/compatibility-tools: the same repository.
 [patch."https://github.com/php2rust/compatibility-tools"]
-php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
+php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "CT_NEXT" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "CT_NEXT" }

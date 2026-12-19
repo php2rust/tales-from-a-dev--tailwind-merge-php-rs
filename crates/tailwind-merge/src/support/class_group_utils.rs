@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::mem;
 
-use php_value::{PhpArray, Value};
+use php_value::{PhpArray, Thrown, Value};
 
 use super::class_map::{CLASS_PART_SEPARATOR, key_string};
 use super::class_map_compiler::{ClassMapCompiler, CompiledClassMap};
@@ -93,17 +93,17 @@ impl ClassGroupUtils {
         }
     }
 
-    /// `getClassGroupId($class)`.
-    pub fn get_class_group_id(&mut self, class: &str) -> Option<String> {
+    /// `getClassGroupId($class)`: errs with what a validator closure
+    /// throws, and caches nothing then.
+    pub fn get_class_group_id(&mut self, class: &str) -> Result<Option<String>, Thrown> {
         if let Some(class_group_id) = self.class_group_id_cache.get(class) {
-            return class_group_id.clone();
+            return Ok(class_group_id.clone());
         }
 
-        let class_group_id = self
-            .previous_class_group_id_cache
-            .get(class)
-            .cloned()
-            .unwrap_or_else(|| self.resolve_class_group_id(class));
+        let class_group_id = match self.previous_class_group_id_cache.get(class) {
+            Some(class_group_id) => class_group_id.clone(),
+            None => self.resolve_class_group_id(class)?,
+        };
 
         if self.class_group_id_cache.len() < CLASS_GROUP_ID_CACHE_LIMIT {
             self.class_group_id_cache
@@ -119,7 +119,7 @@ impl ClassGroupUtils {
             }
         }
 
-        class_group_id
+        Ok(class_group_id)
     }
 
     fn compiled_class_map(&mut self) -> &CompiledClassMap {
@@ -130,9 +130,9 @@ impl ClassGroupUtils {
         }
     }
 
-    fn resolve_class_group_id(&mut self, class: &str) -> Option<String> {
+    fn resolve_class_group_id(&mut self, class: &str) -> Result<Option<String>, Thrown> {
         if class.starts_with('[') && class.ends_with(']') {
-            return get_group_id_for_arbitrary_property(class);
+            return Ok(get_group_id_for_arbitrary_property(class));
         }
 
         // Negative values like `-inset-1` start with an empty part.
@@ -141,7 +141,7 @@ impl ClassGroupUtils {
         let compiled_class_map = self.compiled_class_map();
 
         if let Some(class_group_id) = compiled_class_map.literals.get(class) {
-            return Some(class_group_id.clone());
+            return Ok(Some(class_group_id.clone()));
         }
 
         // Validators of the deepest matching trie node first, as upstream's walk.
@@ -163,13 +163,13 @@ impl ClassGroupUtils {
             let class_rest = &class[rest_start..];
 
             for (validator, class_group_id) in validators {
-                if validator.call(class_rest) {
-                    return Some(class_group_id.clone());
+                if validator.call(class_rest)? {
+                    return Ok(Some(class_group_id.clone()));
                 }
             }
         }
 
-        None
+        Ok(None)
     }
 
     /// `getConflictingClassGroupIds($classGroupId, $hasPostfixModifier)`.

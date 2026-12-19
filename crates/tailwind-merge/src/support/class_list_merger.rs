@@ -6,7 +6,7 @@
 use std::collections::{HashMap, HashSet};
 use std::mem;
 
-use php_value::{Key, PhpArray, Value};
+use php_value::{Key, PhpArray, Thrown, Value};
 
 use super::class_group_utils::{ClassGroupUtils, string_list, string_lists};
 use super::class_name_parser::{ClassNameParser, IMPORTANT_MODIFIER, MODIFIER_SEPARATOR};
@@ -82,8 +82,8 @@ impl ClassListMerger {
         &self.previous_resolved_class_cache
     }
 
-    /// `merge($classList)`.
-    pub fn merge(&mut self, class_list: &str) -> String {
+    /// `merge($classList)`: errs with what a validator closure throws.
+    pub fn merge(&mut self, class_list: &str) -> Result<String, Thrown> {
         let mut class_groups_in_conflict: HashSet<String> = HashSet::new();
         // preg_split('/\s+/', trim($classList), -1, PREG_SPLIT_NO_EMPTY):
         // PCRE `\s` without the `u` flag is ASCII whitespace plus VT.
@@ -94,7 +94,7 @@ impl ClassListMerger {
             .collect();
 
         if class_names.is_empty() {
-            return String::new();
+            return Ok(String::new());
         }
 
         let mut kept_class_names: Vec<&str> = Vec::new();
@@ -104,11 +104,10 @@ impl ClassListMerger {
                 if let Some(resolved_class) = self.resolved_class_cache.get(class_name) {
                     resolved_class.clone()
                 } else {
-                    let resolved_class = self
-                        .previous_resolved_class_cache
-                        .get(class_name)
-                        .cloned()
-                        .unwrap_or_else(|| self.resolve(class_name));
+                    let resolved_class = match self.previous_resolved_class_cache.get(class_name) {
+                        Some(resolved_class) => resolved_class.clone(),
+                        None => self.resolve(class_name)?,
+                    };
 
                     if self.resolved_class_cache.len() < RESOLVED_CLASS_CACHE_LIMIT {
                         self.resolved_class_cache
@@ -143,14 +142,14 @@ impl ClassListMerger {
         }
 
         kept_class_names.reverse();
-        kept_class_names.join(" ")
+        Ok(kept_class_names.join(" "))
     }
 
-    fn resolve(&mut self, class_name: &str) -> ResolvedClass {
+    fn resolve(&mut self, class_name: &str) -> Result<ResolvedClass, Thrown> {
         let parsed_class_name = self.parser.parse(class_name);
 
         if parsed_class_name.is_external {
-            return None;
+            return Ok(None);
         }
 
         let modifiers = &parsed_class_name.modifiers;
@@ -165,11 +164,11 @@ impl ClassListMerger {
                     base_class_name.get(..position).unwrap_or(base_class_name);
                 let mut class_group_id = self
                     .class_group_utils
-                    .get_class_group_id(base_class_name_without_postfix);
+                    .get_class_group_id(base_class_name_without_postfix)?;
 
                 let class_group_id_with_postfix = match &class_group_id {
                     Some(id) if self.postfix_lookup_class_group_ids.contains(id) => {
-                        self.class_group_utils.get_class_group_id(base_class_name)
+                        self.class_group_utils.get_class_group_id(base_class_name)?
                     }
                     _ => None,
                 };
@@ -180,7 +179,7 @@ impl ClassListMerger {
                     class_group_id = class_group_id_with_postfix;
                     has_postfix_modifier = false;
                 } else if class_group_id.is_none() {
-                    class_group_id = self.class_group_utils.get_class_group_id(base_class_name);
+                    class_group_id = self.class_group_utils.get_class_group_id(base_class_name)?;
                     if class_group_id.is_some() {
                         has_postfix_modifier = false;
                     }
@@ -188,8 +187,11 @@ impl ClassListMerger {
 
                 class_group_id
             } else {
-                self.class_group_utils.get_class_group_id(base_class_name)
-            }?;
+                self.class_group_utils.get_class_group_id(base_class_name)?
+            };
+        let Some(class_group_id) = class_group_id else {
+            return Ok(None);
+        };
 
         let variant_modifier = match modifiers.len() {
             0 => String::new(),
@@ -210,10 +212,10 @@ impl ClassListMerger {
             .map(|group| format!("{modifier_id}{group}"))
             .collect();
 
-        Some((
+        Ok(Some((
             format!("{modifier_id}{class_group_id}"),
             conflicting_class_ids,
-        ))
+        )))
     }
 }
 
