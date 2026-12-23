@@ -154,9 +154,9 @@ fn testRuntimeCompilationKeepsCustomValidators() {
 /// What a validator closure throws comes out, and is not cached.
 #[test]
 fn a_validator_closure_that_throws() {
-    let throws = Closure::throwing_object(|_| Err(Thrown::new("Exception", "For test.", 0)));
+    let validator = Closure::throwing_object(|_| Err(Thrown::new("Exception", "For test.", 0)));
     let mut text = PhpArray::new();
-    text.push(throws).unwrap();
+    text.push(validator).unwrap();
     let mut definition = PhpArray::new();
     definition.insert("text", Value::Array(text));
     let mut group = PhpArray::new();
