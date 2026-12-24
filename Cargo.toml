@@ -4,18 +4,18 @@ members = [
 ]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, pinned to the
-# rev symfony--symfony-rs uses, so that symfony--ux-rs builds one
-# php2rust-value. The alias keeps `php_value::` in code. To work on several
-# repositories at once, override the git sources with local paths in an
-# uncommitted .cargo/config.toml.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The alias keeps
+# `php_value::` in code. To work on several repositories at once, override
+# the git sources with local paths in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 
 # psr/simple-cache (php2rust/php-fig--simple-cache-rs): the PSR-16 pool
-# TailwindMerge can take, at the rev symfony--symfony-rs uses.
-psr-simple-cache = { git = "https://github.com/php2rust/php-fig--simple-cache-rs", rev = "542dd611f008d33ab9b110dc603882775c26c4a8" }
+# TailwindMerge can take.
+psr-simple-cache = { git = "https://github.com/php2rust/php-fig--simple-cache-rs", branch = "main" }
 
 # hash('xxh3', ...): XXH3-64, the crate and version symfony--ux-rs uses.
 twox-hash = { version = "2.1.5", default-features = false, features = ["xxhash3_64"] }
@@ -148,13 +148,3 @@ debug = "line-tables-only"
 
 [profile.test]
 debug = "line-tables-only"
-
-# One compatibility-tools rev for the whole build: psr-simple-cache pins its
-# own rev; this patch replaces those crates with the rev above, so Cargo
-# builds one copy of php2rust-value. Move this rev together with the
-# [workspace.dependencies] rev. Cargo refuses a patch to the same URL, so the
-# patch uses the old repository name compatibility-tools-rs, which GitHub
-# redirects (301) to php2rust/compatibility-tools: the same repository.
-[patch."https://github.com/php2rust/compatibility-tools"]
-php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "9563d6bde58c90443d0209cf49a0dee28b4f7786" }
