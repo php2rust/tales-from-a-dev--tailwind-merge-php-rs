@@ -8,7 +8,7 @@ Review: tests and source compared with the PHP source on 2026-12-26
 (`parity/ported-test-audit.tsv`). The recorded data in `crates/*/tests/data` gives the same
 results as PHP. In the review, 60,000 more generated class lists with five configurations were
 compared with PHP; they are not in the repository. They gave no difference.
-Not yet approved by the owner.
+Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
