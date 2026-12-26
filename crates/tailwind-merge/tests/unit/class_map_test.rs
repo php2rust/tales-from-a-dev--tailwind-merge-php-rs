@@ -5,10 +5,10 @@
 
 use std::collections::BTreeMap;
 
-use php_value::{Key, Value};
-use tailwind_merge::support::class_map::ClassMap;
-use tailwind_merge::support::config::Config;
-use tailwind_merge::value_objects::ClassPartObject;
+use php2rs_compatibility_tools::value::{Key, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::class_map::ClassMap;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::Config;
+use php2rs_tales_from_a_dev_tailwind_merge_php::value_objects::ClassPartObject;
 
 use crate::support::read_json;
 

@@ -1,8 +1,8 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Feature/ModifiersTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::TailwindMerge;
 use rstest::rstest;
 use serde_json::json;
-use tailwind_merge::TailwindMerge;
 
 use crate::support::{config, merge};
 

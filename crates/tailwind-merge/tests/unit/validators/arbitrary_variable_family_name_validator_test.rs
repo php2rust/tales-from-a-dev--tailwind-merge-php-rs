@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/ArbitraryVariableFamilyNameValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    ArbitraryVariableFamilyNameValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{ArbitraryVariableFamilyNameValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("(family-name:test)", true)]

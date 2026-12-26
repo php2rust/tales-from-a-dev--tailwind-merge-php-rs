@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/TshirtSizeValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    TshirtSizeValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{TshirtSizeValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("xs", true)]

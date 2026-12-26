@@ -1,7 +1,7 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/ClassListMergerTest.php
 
-use tailwind_merge::support::class_list_merger::ClassListMerger;
-use tailwind_merge::support::config::Config;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::class_list_merger::ClassListMerger;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::Config;
 
 const MEMO_LIMIT: usize = 5000;
 
@@ -11,7 +11,7 @@ fn testFullMemoIsNotChurnedByAScan() {
 
     // More distinct names than the memo holds, but fewer misses than trigger a rotation.
     for i in 0..MEMO_LIMIT + 1000 {
-        merger.merge(&format!("p-[{i}px]"));
+        merger.merge(&format!("p-[{i}px]")).unwrap();
     }
 
     let resolved_class_cache = merger.resolved_class_cache();
@@ -26,10 +26,10 @@ fn testFullMemoRotatesOnceTheWorkingSetHasMoved() {
 
     // Fill the memo, then miss as many times again, as a long-running worker does.
     for i in 0..2 * MEMO_LIMIT {
-        merger.merge(&format!("p-[{i}px]"));
+        merger.merge(&format!("p-[{i}px]")).unwrap();
     }
 
-    assert_eq!("p-4", merger.merge("p-2 p-4"));
+    assert_eq!("p-4", merger.merge("p-2 p-4").unwrap());
 
     let resolved_class_cache = merger.resolved_class_cache();
     assert!(resolved_class_cache.contains_key("p-2"));
@@ -41,5 +41,5 @@ fn testFullMemoRotatesOnceTheWorkingSetHasMoved() {
             .previous_resolved_class_cache()
             .contains_key("p-[100px]")
     );
-    assert_eq!("p-[200px]", merger.merge("p-[100px] p-[200px]"));
+    assert_eq!("p-[200px]", merger.merge("p-[100px] p-[200px]").unwrap());
 }

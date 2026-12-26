@@ -1,7 +1,7 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/LruCacheTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::lru_cache::LruCache;
 use rstest::rstest;
-use tailwind_merge::support::lru_cache::LruCache;
 
 #[test]
 fn testItReturnsNullOnMiss() {

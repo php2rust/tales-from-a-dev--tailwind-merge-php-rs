@@ -5,9 +5,9 @@
 
 use std::sync::OnceLock;
 
-use php_value::object::Closure;
-use php_value::{PhpArray, PhpObject, Value, numeric, ops};
-use php2rust_regex::{Groups, Pcre};
+use php2rs_compatibility_tools::regex::{Groups, Pcre};
+use php2rs_compatibility_tools::value::object::Closure;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value, numeric, ops};
 
 /// `ValidatorInterface::ARBITRARY_VALUE_REGEX`.
 pub const ARBITRARY_VALUE_REGEX: &str = r"/^\[(?:(\w[\w-]*):)?(.+)\]$/iu";
@@ -298,14 +298,18 @@ impl Callable {
             .map(|_| Self::Closure(value.clone()))
     }
 
-    /// `$callable($value)`.
-    pub fn call(&self, value: &str) -> bool {
+    /// `$callable($value)`: whether the result is truthy, or what a closure
+    /// throws.
+    pub fn call(&self, value: &str) -> Result<bool, Thrown> {
         match self {
-            Self::Validator(validator) => validator.validate(value),
-            Self::Closure(closure) => closure
+            Self::Validator(validator) => Ok(validator.validate(value)),
+            Self::Closure(closure) => match closure
                 .as_object()
                 .and_then(|object| object.downcast_ref::<Closure>())
-                .is_some_and(|closure| closure.call(&[Value::from(value)]).is_truthy()),
+            {
+                Some(closure) => Ok(closure.call(&[Value::from(value)])?.is_truthy()),
+                None => Ok(false),
+            },
         }
     }
 

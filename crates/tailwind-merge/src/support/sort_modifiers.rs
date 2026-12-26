@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use php_value::{Value, ops};
+use php2rs_compatibility_tools::value::{Value, ops};
 
 /// `SortModifiers`.
 #[derive(Debug, Clone, Default)]
@@ -52,6 +52,16 @@ impl SortModifiers {
 }
 
 /// `sort($strings)` (`SORT_REGULAR`: numeric strings compare as numbers).
-fn php_sort(strings: &mut [String]) {
-    strings.sort_by(|a, b| ops::compare(&Value::from(a.as_str()), &Value::from(b.as_str())));
+///
+/// This order has cycles (`10 < 9a < 9e0 < 10`), and `slice::sort_by()` can
+/// panic on those. An insertion sort cannot; it is stable, as PHP's sort is.
+fn php_sort(strings: &mut Vec<String>) {
+    let mut sorted: Vec<String> = Vec::with_capacity(strings.len());
+    for string in strings.drain(..) {
+        let value = Value::from(string.as_str());
+        let index =
+            sorted.partition_point(|a| ops::compare(&Value::from(a.as_str()), &value).is_le());
+        sorted.insert(index, string);
+    }
+    *strings = sorted;
 }

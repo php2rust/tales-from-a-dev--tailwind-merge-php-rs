@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use php_value::{Key, PhpArray, PhpObject, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Value};
 
 use crate::validators::Callable;
 

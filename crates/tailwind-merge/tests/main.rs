@@ -23,6 +23,7 @@ mod feature {
     mod content_utilities_test;
     mod corpus_parity_test;
     mod default_config_test;
+    mod generated_test;
     mod grammar_additions_test;
     mod important_modifier_test;
     mod modifiers_test;

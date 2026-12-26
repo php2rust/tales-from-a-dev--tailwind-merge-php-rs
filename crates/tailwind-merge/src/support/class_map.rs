@@ -2,7 +2,7 @@
 //!
 //! Upstream: tales-from-a-dev/tailwind-merge-php src/Support/ClassMap.php
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::validators::Callable;
 use crate::value_objects::{ClassPartObject, ClassValidatorObject, ThemeGetter};

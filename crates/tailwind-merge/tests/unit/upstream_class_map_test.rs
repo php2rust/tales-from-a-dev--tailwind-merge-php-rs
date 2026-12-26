@@ -4,11 +4,11 @@
 //! as flattened by upstream's tests/Fixtures/tailwind-merge/generate.mjs
 //! (the fixture is copied to tests/data/class-map.json).
 
-use php_value::Key;
+use php2rs_compatibility_tools::value::Key;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::Config;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::default_class_map::default_class_map;
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::Callable;
 use serde_json::{Map, Value as Json, json};
-use tailwind_merge::support::config::Config;
-use tailwind_merge::support::default_class_map::default_class_map;
-use tailwind_merge::validators::Callable;
 
 use crate::support::{read_json, to_json};
 

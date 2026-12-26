@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/PercentValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    PercentValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{PercentValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("1%", true)]

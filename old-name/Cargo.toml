@@ -1,0 +1,16 @@
+[package]
+name = "php2rust-tailwind-merge"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-tales-from-a-dev-tailwind-merge-php; use that crate instead"
+
+[lib]
+name = "tailwind_merge"
+
+[dependencies]
+php2rs-tales-from-a-dev-tailwind-merge-php = { path = "../crates/tailwind-merge", default-features = false }
+
+[lints]
+workspace = true

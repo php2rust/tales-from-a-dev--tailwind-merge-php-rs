@@ -1,7 +1,7 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/AnyValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{AnyValidator, ValidatorInterface};
 use rstest::rstest;
-use tailwind_merge::validators::{AnyValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("", true)]
