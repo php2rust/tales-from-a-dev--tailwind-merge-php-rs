@@ -1,8 +1,8 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Feature/DefaultConfigTest.php
 
-use php_value::{Key, Value};
+use php2rs_compatibility_tools::value::{Key, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::Config;
 use serde_json::json;
-use tailwind_merge::support::config::Config;
 
 use crate::support::to_json;
 

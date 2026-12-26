@@ -1,8 +1,8 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Feature/TailwindCssVersionsTest.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_tales_from_a_dev_tailwind_merge_php::{TailwindMerge, TailwindMergeInterface};
 use rstest::rstest;
-use tailwind_merge::{TailwindMerge, TailwindMergeInterface};
 
 use crate::support::{list, merge};
 

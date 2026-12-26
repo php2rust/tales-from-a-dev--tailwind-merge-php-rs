@@ -1,7 +1,7 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/NumberValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{NumberValidator, ValidatorInterface};
 use rstest::rstest;
-use tailwind_merge::validators::{NumberValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("1", true)]

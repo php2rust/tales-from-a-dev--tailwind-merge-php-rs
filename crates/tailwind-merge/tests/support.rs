@@ -5,10 +5,10 @@
 use std::fs;
 use std::path::PathBuf;
 
-use php_value::{PhpArray, Value};
-use tailwind_merge::TailwindMerge;
-use tailwind_merge::support::class_map::key_string;
-use tailwind_merge::support::config::Config;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::TailwindMerge;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::class_map::key_string;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::Config;
 
 /// `(new TailwindMerge())->merge($input)`.
 pub fn merge(input: &str) -> String {

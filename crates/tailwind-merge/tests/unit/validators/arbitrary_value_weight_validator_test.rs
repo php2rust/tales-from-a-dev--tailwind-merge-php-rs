@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/ArbitraryValueWeightValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    ArbitraryValueWeightValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{ArbitraryValueWeightValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("[weight:400]", true)]

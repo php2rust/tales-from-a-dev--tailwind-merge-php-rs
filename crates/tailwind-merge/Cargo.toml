@@ -1,23 +1,27 @@
 [package]
-name = "php2rust-tailwind-merge"
-version = "0.1.0"
+name = "php2rs-tales-from-a-dev-tailwind-merge-php"
+# This crate's own version, then the version of tales-from-a-dev/tailwind-merge-php it ports.
+version = "0.1.0+0.5.1"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of tales-from-a-dev/tailwind-merge-php: merges Tailwind CSS class lists without conflicts"
+description = "Port of tales-from-a-dev/tailwind-merge-php to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "tailwind", "css", "classes"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 autotests = false
 
-[lib]
-name = "tailwind_merge"
 
 [[test]]
 name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
+php2rs-compatibility-tools = { workspace = true, features = ["regex", "value"] }
 serde_json = { workspace = true }
-php-value = { workspace = true }
-php2rust-regex = { workspace = true }
 psr-simple-cache = { workspace = true }
 twox-hash = { workspace = true }
 

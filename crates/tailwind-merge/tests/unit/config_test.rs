@@ -1,13 +1,13 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/ConfigTest.php
 
-use php_value::{Key, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::TailwindMerge;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::Config;
 use serde_json::json;
-use tailwind_merge::TailwindMerge;
-use tailwind_merge::support::config::Config;
 
 use crate::support::{ResetConfig, config, to_json};
 
-fn class_groups(configuration: &php_value::PhpArray) -> php_value::PhpArray {
+fn class_groups(configuration: &PhpArray) -> PhpArray {
     match configuration.get(&Key::from("classGroups")) {
         Some(Value::Array(class_groups)) => class_groups.clone(),
         other => panic!("no classGroups: {other:?}"),

@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/ArbitraryValueFamilyNameValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    ArbitraryValueFamilyNameValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{ArbitraryValueFamilyNameValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("[family-name:Open_Sans]", true)]

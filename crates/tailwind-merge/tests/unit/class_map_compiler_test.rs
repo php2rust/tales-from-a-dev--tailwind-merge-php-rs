@@ -6,15 +6,19 @@
 //! testDefaultClassMapIsUpToDate and testToSourceRejectsClosures are left
 //! out (see the crate README).
 
-use php_value::object::Closure;
-use php_value::{Key, PhpArray, Value};
-use tailwind_merge::support::class_group_utils::{ClassGroupUtils, string_lists};
-use tailwind_merge::support::class_map::ClassMap;
-use tailwind_merge::support::class_map_compiler::{ClassMapCompiler, CompiledClassMap};
-use tailwind_merge::support::config::{Config, Configuration};
-use tailwind_merge::support::default_class_map::default_class_map;
-use tailwind_merge::validators::{Callable, Validator};
-use tailwind_merge::value_objects::ClassPartObject;
+use php2rs_compatibility_tools::value::object::Closure;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::class_group_utils::{
+    ClassGroupUtils, string_lists,
+};
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::class_map::ClassMap;
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::class_map_compiler::{
+    ClassMapCompiler, CompiledClassMap,
+};
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::config::{Config, Configuration};
+use php2rs_tales_from_a_dev_tailwind_merge_php::support::default_class_map::default_class_map;
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{Callable, Validator};
+use php2rs_tales_from_a_dev_tailwind_merge_php::value_objects::ClassPartObject;
 
 fn array(configuration: &Configuration, key: &str) -> PhpArray {
     match configuration.get(&Key::from(key)) {
@@ -87,12 +91,12 @@ fn testCompiledLookupMatchesTrieWalk() {
         let expected = walk(&root, &class_name);
         assert_eq!(
             expected,
-            precompiled.get_class_group_id(&class_name),
+            precompiled.get_class_group_id(&class_name).unwrap(),
             "{class_name}"
         );
         assert_eq!(
             expected,
-            runtime.get_class_group_id(&class_name),
+            runtime.get_class_group_id(&class_name).unwrap(),
             "{class_name}"
         );
     }
@@ -137,13 +141,18 @@ fn testRuntimeCompilationKeepsCustomValidators() {
 
     assert_eq!(
         Some("font-size".to_owned()),
-        class_group_utils.get_class_group_id("text-hero")
+        class_group_utils.get_class_group_id("text-hero").unwrap()
     );
     assert_eq!(
         Some("font-size".to_owned()),
-        class_group_utils.get_class_group_id("text-2")
+        class_group_utils.get_class_group_id("text-2").unwrap()
     );
-    assert_eq!(None, class_group_utils.get_class_group_id("text-villain"));
+    assert_eq!(
+        None,
+        class_group_utils
+            .get_class_group_id("text-villain")
+            .unwrap()
+    );
 }
 
 fn class_group_utils(
@@ -252,6 +261,6 @@ fn walk_recursive(
     class_part_object
         .validators
         .iter()
-        .find(|validator| validator.validator.call(&class_rest))
+        .find(|validator| validator.validator.call(&class_rest).unwrap())
         .map(|validator| validator.class_group_id.clone())
 }

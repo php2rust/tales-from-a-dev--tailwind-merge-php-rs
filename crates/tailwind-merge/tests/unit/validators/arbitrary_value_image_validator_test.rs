@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/ArbitraryValueImageValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    ArbitraryValueImageValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{ArbitraryValueImageValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("[url:var(--my-url)]", true)]

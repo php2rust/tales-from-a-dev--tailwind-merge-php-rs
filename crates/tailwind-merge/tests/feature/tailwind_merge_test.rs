@@ -1,10 +1,10 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Feature/TailwindMergeTest.php
 
-use php_value::object::{StdClass, StringableObject};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::object::{StdClass, StringableObject};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::{Error, TailwindMerge, TailwindMergeInterface};
 use rstest::rstest;
 use serde_json::json;
-use tailwind_merge::{Error, TailwindMerge, TailwindMergeInterface};
 
 use crate::support::{config, list, merge};
 

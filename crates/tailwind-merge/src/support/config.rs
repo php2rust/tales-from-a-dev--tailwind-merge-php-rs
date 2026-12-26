@@ -14,7 +14,7 @@
 use std::cell::RefCell;
 use std::sync::OnceLock;
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 use crate::validators::Validator;
 use crate::value_objects::ThemeGetter;

@@ -26,7 +26,10 @@ them. symfony--ux-rs's ux-toolkit crate uses it through the
 `tailwind_merge` and `tailwind_classes` Twig filters of
 tales-from-a-dev/twig-tailwind-extra. The upstream revision is recorded in
 `parity/packages.tsv`; the current scope is in the
-[crate README](crates/tailwind-merge/README.md).
+[crate README](crates/tailwind-merge/README.md), and the known differences from
+PHP are in [docs/differences.md](docs/differences.md). The crate is
+`php2rs-tales-from-a-dev-tailwind-merge-php`; the old name forwards to it
+(`old-name/`).
 
 Existing Rust crates were checked first: `tailwind_fuse` and `tw_merge`
 follow older tailwind-merge (JS) versions and have neither this port's

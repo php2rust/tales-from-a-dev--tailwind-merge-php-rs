@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/ArbitraryValueShadowValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    ArbitraryValueShadowValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{ArbitraryValueShadowValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("[0_35px_60px_-15px_rgba(0,0,0,0.3)]", true)]

@@ -36,6 +36,8 @@ This repository ports tales-from-a-dev/tailwind-merge-php to Rust, behaviour for
   (Sandro Gehri, Tales from a Dev) in LICENSE-UPSTREAM. No wording that
   suggests the upstream authors or Tailwind Labs endorse this work.
 
+Record each difference from PHP in `docs/differences.md`.
+
 ## Binary files
 
 Never add or commit binary files. No exceptions.

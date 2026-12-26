@@ -12,10 +12,10 @@
 use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::TailwindMerge;
 use psr_simple_cache::{CacheInterface, Throwable, Ttl};
 use serde_json::json;
-use tailwind_merge::TailwindMerge;
 use twox_hash::XxHash3_64;
 
 use crate::support::{ResetConfig, config};
@@ -141,7 +141,7 @@ fn testItCachesResult() {
 
     let cache = MockCache::returning(&[Value::Null]);
 
-    let tailwind_merge = TailwindMerge::new(php_value::PhpArray::new(), Some(as_pool(&cache)));
+    let tailwind_merge = TailwindMerge::new(PhpArray::new(), Some(as_pool(&cache)));
 
     assert_eq!(output, tailwind_merge.merge_strs(&[input]).unwrap());
     assert_eq!(output, tailwind_merge.merge_strs(&[input]).unwrap());
@@ -289,7 +289,7 @@ fn testDifferentConfigurationsDoNotShareCacheEntries() {
     let _tear_down = ResetConfig;
     let pool = MockCache::pool();
 
-    let plain = TailwindMerge::new(php_value::PhpArray::new(), Some(as_pool(&pool)));
+    let plain = TailwindMerge::new(PhpArray::new(), Some(as_pool(&pool)));
     let prefixed = TailwindMerge::new(config(&json!({"prefix": "tw"})), Some(as_pool(&pool)));
 
     // Without the `tw` prefix these are external classes and must survive,

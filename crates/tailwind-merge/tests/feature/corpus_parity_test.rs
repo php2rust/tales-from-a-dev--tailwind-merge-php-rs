@@ -3,8 +3,8 @@
 //! The fixtures are upstream's tests/Fixtures/tailwind-merge/corpus,
 //! copied to tests/data/corpus.
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::TailwindMerge;
 use rstest::rstest;
-use tailwind_merge::TailwindMerge;
 
 use crate::support::read_json;
 

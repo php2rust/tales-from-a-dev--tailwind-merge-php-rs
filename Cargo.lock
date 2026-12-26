@@ -155,19 +155,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
-name = "php2rust-regex"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b9ed6a2a93347ab1ccbfdb7f76e178bba218cea9"
 dependencies = [
  "fancy-regex",
+ "getrandom",
+ "jiff",
 ]
 
 [[package]]
-name = "php2rust-tailwind-merge"
-version = "0.1.0"
+name = "php2rs-tales-from-a-dev-tailwind-merge-php"
+version = "0.1.0+0.5.1"
 dependencies = [
- "php2rust-regex",
- "php2rust-value",
+ "php2rs-compatibility-tools",
  "psr-simple-cache",
  "rstest",
  "serde_json",
@@ -175,12 +176,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rust-tailwind-merge"
+version = "0.1.0"
+dependencies = [
+ "php2rs-tales-from-a-dev-tailwind-merge-php",
+]
+
+[[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b9ed6a2a93347ab1ccbfdb7f76e178bba218cea9"
 dependencies = [
- "getrandom",
- "jiff",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]

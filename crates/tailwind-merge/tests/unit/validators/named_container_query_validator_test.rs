@@ -1,7 +1,9 @@
 //! Upstream: tales-from-a-dev/tailwind-merge-php tests/Unit/Validators/NamedContainerQueryValidatorTest.php
 
+use php2rs_tales_from_a_dev_tailwind_merge_php::validators::{
+    NamedContainerQueryValidator, ValidatorInterface,
+};
 use rstest::rstest;
-use tailwind_merge::validators::{NamedContainerQueryValidator, ValidatorInterface};
 
 #[rstest]
 #[case::_0("@container/sidebar", true)]
